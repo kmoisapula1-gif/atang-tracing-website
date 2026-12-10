@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clients — Atang Tracing Services</title>
+<link rel="stylesheet" href="shared-style.css" />
+<style>
+/* icon sprite defs are inserted inline near the top of each page's body */
+
+/* ================= Clients page additions ================= */
+
+/* ---- org-type switcher ---- */
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:0;}
+.org-card{
+  text-align:left;font-family:inherit;cursor:pointer;
+  background:#fff;border:1px solid var(--sand-hairline-2);border-radius:16px;
+  padding:24px 26px 22px;transition:background .2s ease,border-color .2s ease;
+}
+.org-card[data-active="true"]{background:var(--sand);border-color:var(--sand-hairline-4);}
+.org-mark{width:20px;height:20px;border-radius:999px;background:var(--terracotta);margin-bottom:14px;}
+.org-card[data-org="admins"] .org-mark{border-radius:5px;}
+.org-card h3{font-size:18px;margin:0 0 8px;color:var(--teal);font-weight:800;letter-spacing:.02em;text-transform:uppercase;}
+.org-card p{font-size:14.5px;line-height:1.55;color:#4b5a56;margin:0;}
+.org-card-cta{display:block;margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);}
+@media (max-width:700px){ .org-grid{grid-template-columns:1fr;} }
+
+.org-detail{display:none;margin-top:18px;background:var(--sand);border-radius:18px;padding:30px 32px;}
+.org-detail.is-active{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+.org-sublabel{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin-bottom:16px;}
+.org-sublist{display:flex;flex-direction:column;gap:16px;}
+.org-sublist a{display:block;text-decoration:none;}
+.org-sublist-title{font-size:15.5px;font-weight:700;color:var(--teal);}
+.org-sublist-title::after{content:" →";}
+.org-sublist-body{font-size:13.5px;line-height:1.5;color:#4b5a56;margin-top:2px;}
+.org-start-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin-bottom:10px;}
+.org-start-body{font-size:14.5px;line-height:1.6;color:#4b5a56;margin:0 0 16px;}
+.org-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.org-pill{
+  display:inline-block;padding:7px 15px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  border:1px solid var(--terracotta);color:var(--terracotta);background:#fff;
+}
+.org-flow-link{font-size:13.5px;font-weight:700;color:var(--terracotta);text-decoration:none;}
+@media (max-width:760px){ .org-detail.is-active{grid-template-columns:1fr;gap:24px;} }
+
+/* ---- "what are you trying to solve" situation selector (teal bg) ---- */
+.situation-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.situation-tab{
+  font-family:inherit;cursor:pointer;text-align:left;
+  padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;
+  border:1px solid rgba(246,241,234,.35);background:transparent;color:#fff;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.situation-tab[aria-selected="true"]{background:var(--peach);border-color:var(--peach);color:#241209;}
+.situation-panel{display:none;background:rgba(246,241,234,.06);border:1px solid rgba(246,241,234,.18);border-radius:18px;padding:30px 32px;}
+.situation-panel.is-active{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;}
+.situation-panel h3{font-size:20px;margin:0 0 10px;color:#fff;font-weight:800;}
+.situation-panel p{font-size:14.5px;line-height:1.62;color:rgba(246,241,234,.85);margin:0;}
+.situation-side-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--peach);margin-bottom:10px;}
+.situation-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.situation-pill{
+  display:inline-block;padding:7px 15px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  border:1px solid var(--peach);color:var(--peach);
+}
+.situation-raised{font-size:13.5px;line-height:1.5;color:rgba(246,241,234,.7);margin:0;}
+@media (max-width:760px){ .situation-panel.is-active{grid-template-columns:1fr;gap:20px;} }
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;" focusable="false">
+<defs>
+<symbol id="icon-trace" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="15.2" y1="15.2" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-verify" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 9-4-0.9-7-4.4-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-ready" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5l2.2 2.2L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-resolve" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="icon-connect" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.7 8.4L10.6 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.3 8.4L13.4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.1 7h7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="icon-intel" viewBox="0 0 24 24"><path d="M5 19v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 19V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="icon-idcard" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.3" cy="11" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 15c0-1.3 1.1-2.1 2.5-2.1S11.8 13.7 11.8 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 10.2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 13.2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-message" viewBox="0 0 24 24"><path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H9.5l-3.8 3.3v-3.3H6a2 2 0 0 1-2-2V6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 3.2l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="3" width="6" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 11.2h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 14.6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.3-5.8-6.3-10.8A6.3 6.3 0 0 1 18.3 10.2C18.3 15.2 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 4.2l9 15.8H3L12 4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="icon-archive" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="5.3" y="9" width="13.4" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 13.2h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-banknote-slash" viewBox="0 0 24 24"><rect x="3.3" y="7" width="17.4" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-key-slash" viewBox="0 0 24 24"><circle cx="8" cy="8.3" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.1 10.4l8.9 8.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.4 15.7l1.9-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.7 18l1.9-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-file-slash" viewBox="0 0 24 24"><path d="M7 3.2h7l4 4V20.8H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-eye-slash" viewBox="0 0 24 24"><path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<!-- FLAT HERO (no photo) -->
+<div class="flat-hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <div class="brand"><span class="brand-mark">A</span> ATANG <span style="font-weight:400;opacity:.7;font-size:12px;letter-spacing:.08em;">TRACING SERVICES</span></div>
+      <div class="hero-navlinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Capabilities</a>
+        <a href="claimants.html" class="navlink--claimant">For Claimants</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="services.html" class="pill pill--ghost-dark pill--sm">← Back to capabilities</a>
+    </div>
+    <div class="flat-hero-eyebrow">Clients</div>
+    <h1>Who we work with.</h1>
+    <p>Retirement funds, administrators, trustees and insurers bring us the cases their own records can't resolve. Whatever stage you're at, start with who you are or what you're trying to solve.</p>
+  </div>
+</div>
+<div class="diagonal-break" style="background:var(--cream);"></div>
+
+<!-- ORG TYPE SWITCHER -->
+<section style="background:var(--cream);padding-top:48px;">
+  <div class="wrap">
+    <div class="section-label">Start with who you are</div>
+    <h2>Two kinds of organisation carry most of this work.</h2>
+    <div class="org-grid" id="org-grid">
+      <button type="button" class="org-card" data-org="funds" data-active="true">
+        <div class="org-mark"></div>
+        <h3>Retirement funds</h3>
+        <p>Pension, provident and umbrella funds carrying unclaimed benefits they cannot pay out.</p>
+        <span class="org-card-cta" data-showing="funds">Showing below</span>
+      </button>
+      <button type="button" class="org-card" data-org="admins">
+        <div class="org-mark"></div>
+        <h3>Administrators &amp; trustees</h3>
+        <p>The people accountable for member outcomes, reporting and the audit trail behind them.</p>
+        <span class="org-card-cta" data-showing="admins">See what we cover</span>
+      </button>
+    </div>
+
+    <div class="org-detail is-active" data-org-panel="funds">
+      <div>
+        <div class="org-sublabel">Within retirement funds</div>
+        <div class="org-sublist">
+          <a href="#">
+            <div class="org-sublist-title">Pension funds</div>
+            <div class="org-sublist-body">Member and beneficiary tracing across retirement portfolios.</div>
+          </a>
+          <a href="#">
+            <div class="org-sublist-title">Provident funds</div>
+            <div class="org-sublist-body">Support for legacy records and unclaimed employee benefits.</div>
+          </a>
+          <a href="#">
+            <div class="org-sublist-title">Umbrella funds</div>
+            <div class="org-sublist-body">Scalable support across participating employers.</div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="org-start-label">Where engagements usually start</div>
+        <p class="org-start-body">Usually a member or beneficiary list the fund cannot act on — we scope it, trace it, and report back case by case.</p>
+        <div class="org-pill-row">
+          <span class="org-pill">TRACE</span>
+          <span class="org-pill">VERIFY</span>
+          <span class="org-pill">RESOLVE</span>
+        </div>
+        <a href="services.html#core-services" class="org-flow-link">See how an engagement flows →</a>
+      </div>
+    </div>
+
+    <div class="org-detail" data-org-panel="admins">
+      <div>
+        <div class="org-sublabel">Within administrators &amp; trustees</div>
+        <div class="org-sublist">
+          <a href="#">
+            <div class="org-sublist-title">Fund administrators</div>
+            <div class="org-sublist-body">Tracing and verification support behind the member records you manage.</div>
+          </a>
+          <a href="#">
+            <div class="org-sublist-title">Trustee boards</div>
+            <div class="org-sublist-body">A documented trail they can point to when a portfolio comes up for sign-off.</div>
+          </a>
+          <a href="#">
+            <div class="org-sublist-title">Professional services firms</div>
+            <div class="org-sublist-body">Tracing support brought in on behalf of a fund or estate client.</div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="org-start-label">Where engagements usually start</div>
+        <p class="org-start-body">Usually a reporting gap a trustee needs closed before sign-off, or a backlog an internal team can't get through — we scope it, trace it, and report back case by case.</p>
+        <div class="org-pill-row">
+          <span class="org-pill">TRACE</span>
+          <span class="org-pill">VERIFY</span>
+          <span class="org-pill">INTELLIGENCE</span>
+        </div>
+        <a href="services.html#core-services" class="org-flow-link">See how an engagement flows →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-break" style="background:var(--cream);">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,90 L0,90 Z" fill="var(--teal)"></path></svg>
+</div>
+
+<!-- WHAT ARE YOU TRYING TO SOLVE -->
+<section style="background:var(--teal);padding-top:16px;padding-bottom:72px;">
+  <div class="wrap">
+    <div class="section-label section-label--onlight">What are you trying to solve?</div>
+    <h2 style="color:#fff;">Pick the sentence closest to your situation.</h2>
+    <div class="situation-tabs" id="situation-tabs" role="tablist">
+      <button type="button" class="situation-tab" data-situation="cannot-reach" aria-selected="true">We have members we cannot reach</button>
+      <button type="button" class="situation-tab" data-situation="verification" aria-selected="false">We need beneficiary verification</button>
+      <button type="button" class="situation-tab" data-situation="dormant" aria-selected="false">We have dormant records</button>
+      <button type="button" class="situation-tab" data-situation="audit" aria-selected="false">We require audit-ready reporting</button>
+      <button type="button" class="situation-tab" data-situation="scale" aria-selected="false">We need tracing support at scale</button>
+    </div>
+
+    <div class="situation-panel is-active" data-situation-panel="cannot-reach">
+      <div>
+        <h3>Members we cannot reach</h3>
+        <p>We start from the records you already hold, work outward through desktop sources, and go to the ground where the desk stops. Cases that stall on a bad address are usually the ones that move first.</p>
+      </div>
+      <div>
+        <div class="situation-side-label">The work involved</div>
+        <div class="situation-pill-row">
+          <span class="situation-pill">TRACE</span>
+          <span class="situation-pill">RESOLVE</span>
+        </div>
+        <div class="situation-side-label">Typically raised by</div>
+        <p class="situation-raised">Pension, provident and umbrella funds with dormant member contact details.</p>
+      </div>
+    </div>
+
+    <div class="situation-panel" data-situation-panel="verification">
+      <div>
+        <h3>Beneficiary verification</h3>
+        <p>You already know who the claim is for — what's missing is confirmation. We verify identity, life status and contact details before anything is reported back.</p>
+      </div>
+      <div>
+        <div class="situation-side-label">The work involved</div>
+        <div class="situation-pill-row">
+          <span class="situation-pill">VERIFY</span>
+        </div>
+        <div class="situation-side-label">Typically raised by</div>
+        <p class="situation-raised">Insurers and funds confirming a claim before payment.</p>
+      </div>
+    </div>
+
+    <div class="situation-panel" data-situation-panel="dormant">
+      <div>
+        <h3>Dormant records</h3>
+        <p>Old member lists that have never really been worked — outdated contact details, no recent activity. We trace and re-establish contact at scale, then verify what we find before it's reported.</p>
+      </div>
+      <div>
+        <div class="situation-side-label">The work involved</div>
+        <div class="situation-pill-row">
+          <span class="situation-pill">TRACE</span>
+          <span class="situation-pill">VERIFY</span>
+        </div>
+        <div class="situation-side-label">Typically raised by</div>
+        <p class="situation-raised">Funds consolidating or auditing a historic member base.</p>
+      </div>
+    </div>
+
+    <div class="situation-panel" data-situation-panel="audit">
+      <div>
+        <h3>Audit-ready reporting</h3>
+        <p>Trustees and auditors need to see what was attempted, not just the outcome. Every action and source is dated and recorded, so the trail holds up to scrutiny.</p>
+      </div>
+      <div>
+        <div class="situation-side-label">The work involved</div>
+        <div class="situation-pill-row">
+          <span class="situation-pill">INTELLIGENCE</span>
+        </div>
+        <div class="situation-side-label">Typically raised by</div>
+        <p class="situation-raised">Administrators and trustees preparing a portfolio for sign-off or audit.</p>
+      </div>
+    </div>
+
+    <div class="situation-panel" data-situation-panel="scale">
+      <div>
+        <h3>Tracing support at scale</h3>
+        <p>A portfolio too large for an internal team to work case by case. We take on the full volume, phased so reporting stays useful throughout rather than arriving only at the end.</p>
+      </div>
+      <div>
+        <div class="situation-side-label">The work involved</div>
+        <div class="situation-pill-row">
+          <span class="situation-pill">TRACE</span>
+          <span class="situation-pill">RESOLVE</span>
+        </div>
+        <div class="situation-side-label">Typically raised by</div>
+        <p class="situation-raised">Funds and administrators with ongoing, high-volume caseloads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-break" style="background:var(--teal);transform:scaleY(-1);">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C360,70 1080,0 1440,30 L1440,70 L0,70 Z" fill="var(--cream)"></path></svg>
+</div>
+
+<!-- GETTING STARTED -->
+<section style="background:var(--cream);padding-top:12px;">
+  <div class="wrap getstarted-grid">
+    <div>
+      <div class="section-label">Getting started is simple</div>
+      <h2>What we need from you.</h2>
+      <p class="section-intro" style="margin-bottom:0;">Four things, and none of them have to be perfect. Incomplete records are the normal starting point, not a problem.</p>
+    </div>
+    <div class="getstarted-list">
+      <div class="getstarted-row">
+        <svg class="getstarted-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--teal)" stroke-width="2.5"/><path d="M10 16.5 L14.5 21 L22.5 11.5" fill="none" stroke="var(--terracotta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="getstarted-title">The member or beneficiary list</div>
+          <div class="getstarted-body">Whatever form it is in — a spreadsheet is fine.</div>
+        </div>
+      </div>
+      <div class="getstarted-row">
+        <svg class="getstarted-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--teal)" stroke-width="2.5"/><path d="M10 16.5 L14.5 21 L22.5 11.5" fill="none" stroke="var(--terracotta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="getstarted-title">The records you already hold</div>
+          <div class="getstarted-body">Even partial contact, employment or identity details help.</div>
+        </div>
+      </div>
+      <div class="getstarted-row">
+        <svg class="getstarted-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--teal)" stroke-width="2.5"/><path d="M10 16.5 L14.5 21 L22.5 11.5" fill="none" stroke="var(--terracotta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="getstarted-title">Your objectives for the portfolio</div>
+          <div class="getstarted-body">What a good outcome looks like for the fund.</div>
+        </div>
+      </div>
+      <div class="getstarted-row">
+        <svg class="getstarted-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--teal)" stroke-width="2.5"/><path d="M10 16.5 L14.5 21 L22.5 11.5" fill="none" stroke="var(--terracotta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="getstarted-title">Your reporting requirements</div>
+          <div class="getstarted-body">What trustees, auditors or regulators need to see.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<div class="diagonal-break" style="background:var(--ink);"></div>
+<div class="callout">
+  <div class="wrap">
+    <h2>Recognise your situation above?</h2>
+    <p style="color:rgba(246,241,234,.78);font-size:15.5px;max-width:520px;margin:0 auto 28px;">Tell us the portfolio size and what you already know. A director will come back to you.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="pill pill--primary">Discuss a portfolio</a>
+      <a href="services.html" class="pill pill--ghost-dark">See our capabilities</a>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  var orgCards = document.querySelectorAll(".org-card");
+  var orgPanels = document.querySelectorAll(".org-detail");
+  orgCards.forEach(function(card){
+    card.addEventListener("click", function(){
+      var org = card.getAttribute("data-org");
+      orgCards.forEach(function(c){ c.setAttribute("data-active", c === card ? "true" : "false"); });
+      orgCards.forEach(function(c){
+        var cta = c.querySelector(".org-card-cta");
+        cta.textContent = (c === card) ? "Showing below" : "See what we cover";
+      });
+      orgPanels.forEach(function(p){ p.classList.toggle("is-active", p.getAttribute("data-org-panel") === org); });
+    });
+  });
+
+  var sitTabs = document.querySelectorAll(".situation-tab");
+  var sitPanels = document.querySelectorAll(".situation-panel");
+  sitTabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var sit = tab.getAttribute("data-situation");
+      sitTabs.forEach(function(t){ t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      sitPanels.forEach(function(p){ p.classList.toggle("is-active", p.getAttribute("data-situation-panel") === sit); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

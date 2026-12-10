@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Claimants — Atang Tracing Services</title>
+<link rel="stylesheet" href="shared-style.css" />
+<style>
+/* icon sprite defs are inserted inline near the top of each page's body */
+
+/* ================= For Claimants page additions ================= */
+
+/* ---- warm hero (photo-free, peach-leaning teal) ---- */
+.claimant-hero{background:var(--teal);padding-bottom:60px;}
+.claimant-hero .hero-nav{margin-bottom:48px;}
+.claimant-hero-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--peach);font-weight:700;margin-bottom:16px;}
+.claimant-hero h1{font-size:40px;line-height:1.16;margin:0 0 16px;max-width:620px;font-weight:700;letter-spacing:-.01em;color:#fff;}
+.claimant-hero p{font-size:16.5px;line-height:1.62;max-width:600px;color:rgba(246,241,234,.88);margin:0 0 22px;}
+.claimant-hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+@media (max-width:820px){ .claimant-hero h1{font-size:28px;} }
+
+/* ---- interactive "is this call real" checklist ---- */
+.check-list{display:flex;flex-direction:column;gap:12px;max-width:760px;}
+.check-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:#fff;border:1px solid var(--sand-hairline-2);border-radius:14px;
+  padding:16px 20px;
+}
+.check-q{font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;}
+.check-btns{display:flex;gap:8px;flex:none;}
+.check-btn{
+  font-family:inherit;cursor:pointer;border-radius:999px;padding:8px 18px;
+  font-size:13px;font-weight:800;letter-spacing:.03em;
+  border:1px solid var(--sand-hairline-4);background:#fff;color:var(--teal);
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.check-btn[data-active="true"]{background:var(--teal);border-color:var(--teal);color:#fff;}
+.check-btn[data-active="true"][data-flag="bad"]{background:#c0514f;border-color:#c0514f;}
+.check-btn[data-active="true"][data-flag="good"]{background:var(--signal-green);border-color:var(--signal-green);}
+.verdict-box{
+  max-width:760px;margin-top:18px;border-radius:16px;padding:24px 26px;
+  background:var(--sand);border-left:6px solid var(--verdict-accent,var(--terracotta));
+}
+.verdict-title{font-size:19px;font-weight:800;color:var(--teal);margin-bottom:8px;}
+.verdict-body{font-size:14.5px;line-height:1.6;color:#4b5a56;margin:0;}
+.verdict-reset{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--terracotta);cursor:pointer;background:none;border:none;font-family:inherit;padding:0;}
+
+/* .safety-grid/.safety-card* are now in shared-style.css (reused by the Contact page too) */
+
+/* .claimant-steps/.claimant-step* and .channel-grid/.channel-card* are now in
+   shared-style.css (reused by the Contact page too) */
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;" focusable="false">
+<defs>
+<symbol id="icon-trace" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="15.2" y1="15.2" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-verify" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 9-4-0.9-7-4.4-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icon-ready" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5l2.2 2.2L16 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icon-resolve" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="icon-connect" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.7 8.4L10.6 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.3 8.4L13.4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.1 7h7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="icon-intel" viewBox="0 0 24 24"><path d="M5 19v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 19V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="icon-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="icon-idcard" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.3" cy="11" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 15c0-1.3 1.1-2.1 2.5-2.1S11.8 13.7 11.8 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 10.2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 13.2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-message" viewBox="0 0 24 24"><path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H9.5l-3.8 3.3v-3.3H6a2 2 0 0 1-2-2V6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 3.2l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="icon-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="3" width="6" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 11.2h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 14.6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.3-5.8-6.3-10.8A6.3 6.3 0 0 1 18.3 10.2C18.3 15.2 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 4.2l9 15.8H3L12 4.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10.3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="icon-archive" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="5.3" y="9" width="13.4" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 13.2h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icon-banknote-slash" viewBox="0 0 24 24"><rect x="3.3" y="7" width="17.4" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-key-slash" viewBox="0 0 24 24"><circle cx="8" cy="8.3" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.1 10.4l8.9 8.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.4 15.7l1.9-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.7 18l1.9-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-file-slash" viewBox="0 0 24 24"><path d="M7 3.2h7l4 4V20.8H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="icon-eye-slash" viewBox="0 0 24 24"><path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+
+<!-- CLAIMANT HERO -->
+<div class="claimant-hero">
+  <div class="wrap">
+    <div class="hero-nav">
+      <div class="brand"><span class="brand-mark">A</span> ATANG <span style="font-weight:400;opacity:.7;font-size:12px;letter-spacing:.08em;">TRACING SERVICES</span></div>
+      <div class="hero-navlinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Capabilities</a>
+        <a href="#" class="navlink--claimant" style="color:#fff;">For Claimants</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="index.html" class="pill pill--ghost-dark pill--sm">← Back to home</a>
+    </div>
+    <div class="claimant-hero-eyebrow">For Claimants &amp; Beneficiaries</div>
+    <h1>You may have money owed to you.</h1>
+    <p>Atang Tracing Services has been appointed by a fund, employer or administrator to help locate and verify people who are owed a benefit. This page explains what that means for you — and what we will never ask you to do.</p>
+    <div class="claimant-hero-ctas">
+      <a href="#is-this-real" class="pill pill--primary">Check if a call was really us</a>
+      <a href="#contact-channels" class="pill pill--ghost-dark">Talk to us directly</a>
+    </div>
+  </div>
+</div>
+<div class="diagonal-break" style="background:var(--cream);"></div>
+
+<!-- IS THIS CALL REAL -->
+<section id="is-this-real" style="background:var(--cream);padding-top:48px;">
+  <div class="wrap">
+    <div class="section-label">Were you contacted by someone claiming to be Atang?</div>
+    <h2>Did the caller do this?</h2>
+    <p class="section-intro">Answer for the call or message you received. Nothing you tap here is sent to us — this just checks it against how we actually work.</p>
+    <div class="check-list" id="checklist">
+      <div class="check-row" data-expect="yes">
+        <div class="check-q">Did they give their full name and say they were from Atang Tracing Services?</div>
+        <div class="check-btns">
+          <button type="button" class="check-btn" data-answer="yes">YES</button>
+          <button type="button" class="check-btn" data-answer="no">NO</button>
+        </div>
+      </div>
+      <div class="check-row" data-expect="yes">
+        <div class="check-q">Did they name the fund, employer or organisation that instructed them?</div>
+        <div class="check-btns">
+          <button type="button" class="check-btn" data-answer="yes">YES</button>
+          <button type="button" class="check-btn" data-answer="no">NO</button>
+        </div>
+      </div>
+      <div class="check-row" data-expect="yes">
+        <div class="check-q">Did they accept that you could call back on a number published on this site?</div>
+        <div class="check-btns">
+          <button type="button" class="check-btn" data-answer="yes">YES</button>
+          <button type="button" class="check-btn" data-answer="no">NO</button>
+        </div>
+      </div>
+      <div class="check-row" data-expect="no">
+        <div class="check-q">Did they ask you for a payment, deposit or release fee?</div>
+        <div class="check-btns">
+          <button type="button" class="check-btn" data-answer="yes">YES</button>
+          <button type="button" class="check-btn" data-answer="no">NO</button>
+        </div>
+      </div>
+      <div class="check-row" data-expect="no">
+        <div class="check-q">Did they ask for a PIN, banking password or one-time code?</div>
+        <div class="check-btns">
+          <button type="button" class="check-btn" data-answer="yes">YES</button>
+          <button type="button" class="check-btn" data-answer="no">NO</button>
+        </div>
+      </div>
+    </div>
+    <div class="verdict-box" id="verdict" style="--verdict-accent:var(--terracotta);">
+      <div class="verdict-title" id="verdict-title">Answer the five questions above.</div>
+      <p class="verdict-body" id="verdict-body">We'll tell you whether the call matches how Atang actually works. Nothing you tap is sent to us.</p>
+      <button type="button" class="verdict-reset" id="verdict-reset">Start again</button>
+    </div>
+  </div>
+</section>
+
+<div class="wave-break" style="background:var(--cream);">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,90 L0,90 Z" fill="#fff"></path></svg>
+</div>
+
+<!-- WHAT WE WILL NEVER ASK -->
+<section style="background:#fff;padding-top:12px;">
+  <div class="wrap">
+    <div class="section-label">Before you share anything</div>
+    <h2>What we will never ask you for.</h2>
+    <div class="safety-grid">
+      <div class="safety-card">
+        <div class="icon3d icon3d--red icon3d--sm"><svg viewBox="0 0 24 24"><use href="#icon-banknote-slash"/></svg></div>
+        <h3>A payment, deposit or release fee</h3>
+        <p>There is never a fee to confirm whether a benefit exists, or to release money that belongs to you. Not to us, and not to anyone claiming to act for us.</p>
+      </div>
+      <div class="safety-card">
+        <div class="icon3d icon3d--red icon3d--sm"><svg viewBox="0 0 24 24"><use href="#icon-key-slash"/></svg></div>
+        <h3>Your PIN, password or one-time code</h3>
+        <p>Not your card PIN, your online banking password, or an OTP sent to your phone. We may confirm details you already hold — never these.</p>
+      </div>
+      <div class="safety-card">
+        <div class="icon3d icon3d--red icon3d--sm"><svg viewBox="0 0 24 24"><use href="#icon-file-slash"/></svg></div>
+        <h3>Your full claim details, unprompted</h3>
+        <p>We identify ourselves and the instructing fund first. We don't open a call by reciting sensitive information back at you to sound convincing.</p>
+      </div>
+      <div class="safety-card">
+        <div class="icon3d icon3d--red icon3d--sm"><svg viewBox="0 0 24 24"><use href="#icon-eye-slash"/></svg></div>
+        <h3>Secrecy about the call</h3>
+        <p>We will never tell you to keep the conversation private or act urgently without checking. A real Atang call can always withstand you calling us back first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-break" style="background:#fff;">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C360,70 1080,0 1440,30 L1440,70 L0,70 Z" fill="var(--sand)"></path></svg>
+</div>
+
+<!-- WHAT HAPPENS IF YOU WERE CONTACTED -->
+<section style="background:var(--sand);padding-top:16px;">
+  <div class="wrap">
+    <div class="section-label">If a call really was us</div>
+    <h2>What happens next, in plain terms.</h2>
+    <div class="claimant-steps">
+      <div class="claimant-step">
+        <div class="claimant-step-mark">1</div>
+        <div>
+          <div class="claimant-step-title">We confirm who we are, and who instructed us</div>
+          <p class="claimant-step-body">You can always call us back on a number published on this site to check — we would rather you did.</p>
+        </div>
+      </div>
+      <div class="claimant-step">
+        <div class="claimant-step-mark">2</div>
+        <div>
+          <div class="claimant-step-title">We confirm you're the right person</div>
+          <p class="claimant-step-body">A few details only you or the fund's own records would have — never your full claim history recited back at you first.</p>
+        </div>
+      </div>
+      <div class="claimant-step">
+        <div class="claimant-step-mark">3</div>
+        <div>
+          <div class="claimant-step-title">If documents are missing, we help you work out what's needed</div>
+          <p class="claimant-step-body">An identity document issue, a name change, or missing paperwork — we'll tell you exactly what's outstanding, not leave you guessing.</p>
+        </div>
+      </div>
+      <div class="claimant-step">
+        <div class="claimant-step-mark">4</div>
+        <div>
+          <div class="claimant-step-title">We check that a bank account you give us actually belongs to you</div>
+          <p class="claimant-step-body">At whichever bank you already use — we don't require a specific bank or help you open a new account with only one provider.</p>
+        </div>
+      </div>
+      <div class="claimant-step">
+        <div class="claimant-step-mark">5</div>
+        <div>
+          <div class="claimant-step-title">We hand your file back to the fund as payment-ready</div>
+          <p class="claimant-step-body">The decision to pay, and how much, is always the fund's — never ours. We confirm you're real, verified and ready; they decide and pay.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-break" style="background:var(--sand);">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,90 L0,90 Z" fill="var(--cream)"></path></svg>
+</div>
+
+<!-- FAQ -->
+<section style="background:var(--cream);padding-top:12px;">
+  <div class="wrap">
+    <div class="section-label">Questions people ask us</div>
+    <h2>Before you get in touch.</h2>
+    <div class="faq-grid">
+      <details class="faq-item" open>
+        <summary class="faq-q">Does being contacted mean I will receive money?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">No. Being contacted means a fund has asked us to check whether you're entitled to something and, if so, help get you ready to be paid. Entitlement and the amount are always decided by the fund, not by us.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How do I know my information is safe?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">Information you give us is used only for your case and handed to the fund that instructed us — never sold or passed on elsewhere. <a href="governance.html" style="color:var(--terracotta);font-weight:700;">Our governance page</a> sets out the full detail.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What if I don't recognise the fund you named?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">Tell us, and we'll explain the connection — a former employer, a renamed fund, or a scheme you may not remember joining. If we can't explain it clearly, that's a reason to be cautious.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Can I call you back instead of continuing the conversation?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">Yes, always — and we would rather you did. Use the number published on this site, not one given to you in a message, and we'll pick up where you left off.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What if I think I've already been scammed using Atang's name?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">Stop sharing anything further, and contact us immediately so we can confirm whether it was genuinely us and escalate if it wasn't. If money has already been paid out, report it to your bank and the police as well.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Do I have to use a specific bank?<span class="faq-sign">+</span></summary>
+        <div class="faq-a">No. We work with whichever participating South African bank you already hold an account with — we simply confirm the account belongs to you before anything is paid.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CHANNELS -->
+<section id="contact-channels" style="background:var(--sand);padding-top:12px;padding-bottom:72px;">
+  <div class="wrap">
+    <div class="section-label">Still unsure? Talk to us directly</div>
+    <h2>Use a channel you trust, not one we gave you in the moment.</h2>
+    <div class="channel-grid">
+      <div class="channel-card">
+        <div class="channel-label">Call us back</div>
+        <div class="channel-value"><a href="tel:+27718230454" style="color:inherit;text-decoration:none;">071 823 0454</a></div>
+        <p class="channel-note">The number published on this site — not one given to you in a message.</p>
+      </div>
+      <div class="channel-card">
+        <div class="channel-label">Email us</div>
+        <div class="channel-value" style="font-size:16px;"><a href="mailto:info@atangtracing.co.za" style="color:inherit;text-decoration:none;">info@atangtracing.co.za</a></div>
+        <p class="channel-note">We'll confirm whether the call came from us and which fund instructed us.</p>
+      </div>
+      <div class="channel-card">
+        <div class="channel-label">WhatsApp — first contact only</div>
+        <div class="channel-value" style="font-size:16px;">Message 071 823 0454</div>
+        <p class="channel-note">Please don't send ID numbers or banking details over WhatsApp. We'll move to a secure channel from there.</p>
+      </div>
+    </div>
+    <p style="margin-top:28px;font-size:14.5px;color:#4b5a56;max-width:680px;">There is never a fee, deposit or release charge for a benefit that belongs to you. If something feels wrong, stop and check with us before you share anything further.</p>
+  </div>
+</section>
+
+
+<script>
+(function(){
+  var rows = document.querySelectorAll('#checklist .check-row');
+  var answers = {};
+  var verdictBox = document.getElementById('verdict');
+  var verdictTitle = document.getElementById('verdict-title');
+  var verdictBody = document.getElementById('verdict-body');
+
+  function render(){
+    var answered = Object.keys(answers).length;
+    var total = rows.length;
+    var hasContradiction = false;
+    rows.forEach(function(row, i){
+      var expect = row.getAttribute('data-expect');
+      var a = answers[i];
+      if (a && a !== expect) hasContradiction = true;
+    });
+    if (hasContradiction){
+      verdictBox.style.setProperty('--verdict-accent', '#c0514f');
+      verdictTitle.textContent = 'That was probably not us.';
+      verdictBody.textContent = 'Stop the conversation, share nothing further, and call us on 071 823 0454 — the number published here. If money has already been paid, report it to your bank and the police as well.';
+    } else if (answered === total){
+      verdictBox.style.setProperty('--verdict-accent', '#3f9e6a');
+      verdictTitle.textContent = 'That is consistent with how we work.';
+      verdictBody.textContent = 'Nothing here contradicts our process. You are still welcome to call us on 071 823 0454 to confirm the call before you share anything — we would rather you checked.';
+    } else {
+      verdictBox.style.setProperty('--verdict-accent', 'var(--terracotta)');
+      verdictTitle.textContent = 'Answer the five questions above.';
+      verdictBody.textContent = "We'll tell you whether the call matches how Atang actually works. Nothing you tap is sent to us.";
+    }
+  }
+
+  rows.forEach(function(row, i){
+    var expect = row.getAttribute('data-expect');
+    var btns = row.querySelectorAll('.check-btn');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        answers[i] = btn.getAttribute('data-answer');
+        btns.forEach(function(b){
+          var isActive = b === btn;
+          b.setAttribute('data-active', isActive ? 'true' : 'false');
+          if (isActive) {
+            b.setAttribute('data-flag', (btn.getAttribute('data-answer') === expect) ? 'good' : 'bad');
+          } else {
+            b.removeAttribute('data-flag');
+          }
+        });
+        render();
+      });
+    });
+  });
+
+  document.getElementById('verdict-reset').addEventListener('click', function(){
+    answers = {};
+    rows.forEach(function(row){
+      row.querySelectorAll('.check-btn').forEach(function(b){
+        b.removeAttribute('data-active');
+        b.removeAttribute('data-flag');
+      });
+    });
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>
